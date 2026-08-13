@@ -1,0 +1,309 @@
+<section id="reviews" class="purelane-reviews">
+  <div class="reviews-container">
+
+    <div class="reviews-heading">
+      <p class="reviews-kicker">{{ section.settings.kicker }}</p>
+
+      <div class="reviews-rating">
+        <strong>{{ section.settings.rating }}</strong>
+        <span>★★★★★</span>
+      </div>
+
+      <h2>{{ section.settings.heading }}</h2>
+
+      <p class="reviews-subtitle">
+        {{ section.settings.subtitle }}
+      </p>
+    </div>
+
+    <div class="reviews-rail">
+
+      {% for block in section.blocks %}
+        <article class="review-card" {{ block.shopify_attributes }}>
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <h3>
+            “{{ block.settings.title }}”
+          </h3>
+
+          <p class="review-text">
+            {{ block.settings.review }}
+          </p>
+
+          <div class="review-author">
+            <strong>{{ block.settings.author }}</strong>
+
+            {% if block.settings.product != blank %}
+              <span> · {{ block.settings.product }}</span>
+            {% endif %}
+          </div>
+
+        </article>
+      {% endfor %}
+
+    </div>
+
+    <div class="reviews-footer">
+      {{ section.settings.footer }}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .purelane-reviews {
+    padding: 100px 0;
+    background: #f5f1e8;
+    overflow: hidden;
+  }
+
+  .reviews-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  .reviews-heading {
+    max-width: 700px;
+    margin-bottom: 42px;
+  }
+
+  .reviews-kicker {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .reviews-rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .reviews-rating strong {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .reviews-rating span {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  .reviews-heading h2 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: .98;
+  }
+
+  .reviews-subtitle {
+    margin: 18px 0 0;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .reviews-rail {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 5px 2px 25px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .review-card {
+    flex: 0 0 320px;
+    min-height: 245px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 22px;
+    scroll-snap-align: start;
+  }
+
+  .review-stars {
+    margin-bottom: 22px;
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+
+  .review-card h3 {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.15;
+  }
+
+  .review-text {
+    margin: 14px 0 25px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .review-author {
+    font-size: 13px;
+    opacity: .7;
+  }
+
+  .review-author strong {
+    color: inherit;
+  }
+
+  .reviews-footer {
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 700px) {
+    .purelane-reviews {
+      padding: 70px 0;
+    }
+
+    .review-card {
+      flex-basis: 82vw;
+    }
+
+    .reviews-rating strong {
+      font-size: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reviews-rail {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Purelane Reviews",
+
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That’s what they said"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 12 lakh+ homes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "8,000+ reviews from homes that made the switch."
+    },
+    {
+      "type": "text",
+      "id": "footer",
+      "label": "Footer text",
+      "default": "8,000+ reviews"
+    }
+  ],
+
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review title",
+          "default": "Works like a charm"
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review",
+          "default": "A great product that works really well."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Anita"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product",
+          "default": "Laundry detergent"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Purelane Reviews",
+
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "title": "Works like a charm",
+            "review": "Works beautifully and makes cleaning much easier.",
+            "author": "Anita",
+            "product": "Laundry detergent"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "review": "Cleans really well without the harsh smell.",
+            "author": "Priya",
+            "product": "Dishwash gel"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "review": "The product quality and packaging were both excellent.",
+            "author": "Sunita",
+            "product": "Liquid handwash"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "review": "I love that I can use it around my home and pets.",
+            "author": "Rohit S.",
+            "product": "Floor cleaner"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "review": "The taps look clean and shiny again.",
+            "author": "Verified buyer",
+            "product": "Tap cleaner"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,416 @@
+<section
+  id="shop"
+  class="purelane-shop"
+>
+  <div class="purelane-shop__inner">
+
+    <div class="purelane-shop__header">
+      <p class="purelane-shop__kicker">
+        {{ section.settings.kicker }}
+      </p>
+
+      <h2 class="purelane-shop__heading">
+        {{ section.settings.heading }}
+      </h2>
+
+      {% if section.settings.description != blank %}
+        <p class="purelane-shop__description">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+    </div>
+
+    {% assign collection = section.settings.collection %}
+
+    {% if collection != blank and collection.products_count > 0 %}
+
+      <div class="purelane-shop__grid">
+
+        {% for product in collection.products limit: section.settings.products_to_show %}
+
+          <article class="purelane-product-card">
+
+            <a
+              href="{{ product.url }}"
+              class="purelane-product-card__image-link"
+              aria-label="{{ product.title | escape }}"
+            >
+
+              <div class="purelane-product-card__image">
+
+                {% if product.featured_image %}
+
+                  {{
+                    product.featured_image
+                    | image_url: width: 900
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '360,540,720,900',
+                      sizes: '(max-width: 749px) 50vw, 25vw',
+                      alt: product.featured_image.alt | default: product.title
+                  }}
+
+                {% else %}
+
+                  <div class="purelane-product-card__no-image">
+                    <span>No image</span>
+                  </div>
+
+                {% endif %}
+
+                {% if product.available == false %}
+                  <span class="purelane-product-card__badge purelane-product-card__badge--soldout">
+                    Sold out
+                  </span>
+
+                {% elsif product.tags contains 'Best seller' %}
+
+                  <span class="purelane-product-card__badge">
+                    Best seller
+                  </span>
+
+                {% elsif product.tags contains 'Top rated' %}
+
+                  <span class="purelane-product-card__badge">
+                    Top rated
+                  </span>
+
+                {% elsif product.tags contains 'New' %}
+
+                  <span class="purelane-product-card__badge">
+                    New
+                  </span>
+                {% endif %}
+
+              </div>
+
+            </a>
+
+            <div class="purelane-product-card__content">
+
+              <h3 class="purelane-product-card__title">
+                <a href="{{ product.url }}">
+                  {{ product.title }}
+                </a>
+              </h3>
+
+              <div class="purelane-product-card__rating">
+                <span aria-hidden="true">★</span>
+                <span>{{ section.settings.rating }}</span>
+                <span class="purelane-product-card__reviews">
+                  · {{ section.settings.review_count }} reviews
+                </span>
+              </div>
+
+              <div class="purelane-product-card__price">
+
+                <span class="purelane-product-card__current">
+                  {{ product.price | money }}
+                </span>
+
+                {% if product.compare_at_price > product.price %}
+                  <span class="purelane-product-card__compare">
+                    {{ product.compare_at_price | money }}
+                  </span>
+
+                  <span class="purelane-product-card__discount">
+                    {% assign discount = product.compare_at_price
+                      | minus: product.price
+                    %}
+                    {% assign discount_percent = discount
+                      | times: 100
+                      | divided_by: product.compare_at_price
+                    %}
+                    {{ discount_percent }}% off
+                  </span>
+                {% endif %}
+
+              </div>
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <div class="purelane-shop__empty">
+        <p>Select a collection containing your Purelane products.</p>
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+
+  #shop {
+    --shop-green: #183f2b;
+    --shop-cream: #f4eee2;
+    --shop-border: rgba(24, 63, 43, .14);
+
+    background: var(--shop-cream);
+    color: #18261e;
+    padding: 90px 0;
+  }
+
+  #shop .purelane-shop__inner {
+    width: min(100% - 36px, 1380px);
+    margin: 0 auto;
+  }
+
+  #shop .purelane-shop__header {
+    max-width: 680px;
+    margin-bottom: 42px;
+  }
+
+  #shop .purelane-shop__kicker {
+    margin: 0 0 10px;
+    color: var(--shop-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  #shop .purelane-shop__heading {
+    margin: 0;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: .95;
+    letter-spacing: -.045em;
+  }
+
+  #shop .purelane-shop__description {
+    max-width: 580px;
+    margin: 18px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  #shop .purelane-shop__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #shop .purelane-product-card {
+    min-width: 0;
+  }
+
+  #shop .purelane-product-card__image-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shop .purelane-product-card__image {
+    position: relative;
+    aspect-ratio: 1 / 1.08;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #ebe5d8;
+  }
+
+  #shop .purelane-product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform .35s ease;
+  }
+
+  #shop .purelane-product-card__image-link:hover img {
+    transform: scale(1.035);
+  }
+
+  #shop .purelane-product-card__no-image {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #68736b;
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  #shop .purelane-product-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: white;
+    color: var(--shop-green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  #shop .purelane-product-card__badge--soldout {
+    background: #18261e;
+    color: white;
+  }
+
+  #shop .purelane-product-card__content {
+    padding: 15px 3px 0;
+  }
+
+  #shop .purelane-product-card__title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  #shop .purelane-product-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shop .purelane-product-card__rating {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  #shop .purelane-product-card__reviews {
+    opacity: .6;
+  }
+
+  #shop .purelane-product-card__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  #shop .purelane-product-card__current {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  #shop .purelane-product-card__compare {
+    font-size: 12px;
+    opacity: .5;
+    text-decoration: line-through;
+  }
+
+  #shop .purelane-product-card__discount {
+    color: var(--shop-green);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  #shop .purelane-shop__empty {
+    padding: 50px;
+    border: 1px dashed var(--shop-border);
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+
+    #shop {
+      padding: 70px 0;
+    }
+
+    #shop .purelane-shop__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 12px;
+    }
+
+  }
+
+  @media (max-width: 480px) {
+
+    #shop .purelane-shop__heading {
+      font-size: 42px;
+    }
+
+    #shop .purelane-product-card__title {
+      font-size: 14px;
+    }
+
+    #shop .purelane-product-card__rating {
+      font-size: 11px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #shop .purelane-product-card__image img {
+      transition: none;
+    }
+
+  }
+
+</style>
+
+{% schema %}
+{
+  "name": "Purelane Shop",
+  "tag": "section",
+  "class": "section-purelane-shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 30,000 homes"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Our most-loved plant-powered homecare essentials."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "237"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Shop"
+    }
+  ]
+}
+{% endschema %}

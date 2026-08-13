@@ -1,0 +1,433 @@
+<section id="bundles" class="purelane-bundles">
+  <div class="bundles-container">
+
+    <div class="bundles-heading">
+      <p class="bundles-kicker">{{ section.settings.kicker }}</p>
+
+      <h2>{{ section.settings.heading }}</h2>
+
+      {% if section.settings.description != blank %}
+        <p class="bundles-intro">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="bundles-grid">
+
+      {% for block in section.blocks %}
+        <article
+          class="bundle-card {% if block.settings.featured %}bundle-card--featured{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+
+          {% if block.settings.featured %}
+            <div class="bundle-badge">
+              Most popular
+            </div>
+          {% endif %}
+
+          <div class="bundle-top">
+
+            <span class="bundle-count">
+              {{ block.settings.product_count }} Products
+            </span>
+
+            <h3>
+              {{ block.settings.title }}
+            </h3>
+
+            {% if block.settings.description != blank %}
+              <p class="bundle-description">
+                {{ block.settings.description }}
+              </p>
+            {% endif %}
+
+          </div>
+
+          <div class="bundle-price">
+            <strong>{{ block.settings.price }}</strong>
+
+            {% if block.settings.compare_price != blank %}
+              <s>{{ block.settings.compare_price }}</s>
+            {% endif %}
+          </div>
+
+          {% if block.settings.per_product != blank %}
+            <p class="bundle-per-product">
+              {{ block.settings.per_product }}
+            </p>
+          {% endif %}
+
+          <ul class="bundle-benefits">
+
+            {% if block.settings.benefit_1 != blank %}
+              <li>{{ block.settings.benefit_1 }}</li>
+            {% endif %}
+
+            {% if block.settings.benefit_2 != blank %}
+              <li>{{ block.settings.benefit_2 }}</li>
+            {% endif %}
+
+            {% if block.settings.benefit_3 != blank %}
+              <li>{{ block.settings.benefit_3 }}</li>
+            {% endif %}
+
+          </ul>
+
+          <button
+            class="bundle-button"
+            type="button"
+          >
+            {{ block.settings.button_text }}
+          </button>
+
+        </article>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .purelane-bundles {
+    padding: 100px 0;
+    background: #fff;
+  }
+
+  .bundles-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  .bundles-heading {
+    max-width: 700px;
+    margin-bottom: 45px;
+  }
+
+  .bundles-kicker {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .bundles-heading h2 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: .98;
+  }
+
+  .bundles-intro {
+    max-width: 650px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+
+  .bundles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .bundle-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 470px;
+    padding: 32px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 24px;
+    background: #f7f4ec;
+  }
+
+  .bundle-card--featured {
+    border: 2px solid #1f392d;
+    transform: translateY(-8px);
+  }
+
+  .bundle-badge {
+    position: absolute;
+    top: -13px;
+    left: 24px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #1f392d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .bundle-count {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  .bundle-card h3 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.05;
+  }
+
+  .bundle-description {
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .bundle-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .bundle-price strong {
+    font-size: 38px;
+    line-height: 1;
+  }
+
+  .bundle-price s {
+    font-size: 16px;
+    opacity: .5;
+  }
+
+  .bundle-per-product {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .bundle-benefits {
+    margin: 25px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bundle-benefits li {
+    position: relative;
+    margin: 10px 0;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .bundle-benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .bundle-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #1f392d;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bundle-button:hover {
+    opacity: .9;
+  }
+
+  .bundle-button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .bundles-grid {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bundle-card--featured {
+      transform: none;
+      order: -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bundle-card {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Purelane Bundles",
+
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+    }
+  ],
+
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle",
+
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Starter"
+        },
+        {
+          "type": "text",
+          "id": "product_count",
+          "label": "Product count",
+          "default": "2"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Pick any two products."
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Bundle price",
+          "default": "₹349"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Original price",
+          "default": "₹598"
+        },
+        {
+          "type": "text",
+          "id": "per_product",
+          "label": "Price per product",
+          "default": "Flat ₹174/product"
+        },
+        {
+          "type": "text",
+          "id": "benefit_1",
+          "label": "Benefit 1",
+          "default": "Pick any two"
+        },
+        {
+          "type": "text",
+          "id": "benefit_2",
+          "label": "Benefit 2",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "benefit_3",
+          "label": "Benefit 3",
+          "default": "Free returns"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Build this box"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured bundle",
+          "default": false
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Purelane Bundles",
+
+      "blocks": [
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Starter",
+            "product_count": "2",
+            "description": "Pick any two products.",
+            "price": "₹349",
+            "compare_price": "₹598",
+            "per_product": "Flat ₹174/product",
+            "benefit_1": "Pick any two",
+            "benefit_2": "Free shipping",
+            "benefit_3": "Free returns",
+            "button_text": "Build this box",
+            "featured": false
+          }
+        },
+
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Most popular",
+            "product_count": "3",
+            "description": "Pick any three products.",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "per_product": "Flat ₹166/product",
+            "benefit_1": "Pick any three",
+            "benefit_2": "Covers kitchen and laundry",
+            "benefit_3": "Free shipping",
+            "button_text": "Build this box",
+            "featured": true
+          }
+        },
+
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Whole home",
+            "product_count": "5",
+            "description": "Pick any five products.",
+            "price": "₹799",
+            "compare_price": "₹1495",
+            "per_product": "Flat ₹160/product",
+            "benefit_1": "Pick any five",
+            "benefit_2": "Every room in one order",
+            "benefit_3": "Free shipping",
+            "button_text": "Build this box",
+            "featured": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

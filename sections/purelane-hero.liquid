@@ -1,0 +1,732 @@
+<section
+  id="PurelaneHero-{{ section.id }}"
+  class="purelane-hero"
+>
+  <div class="purelane-hero__overlay"></div>
+
+  <div class="purelane-hero__inner">
+
+    <div class="purelane-hero__copy">
+
+      <div class="purelane-hero__badges">
+        <span>Plant powered</span>
+        <span>Safe for kids & pets</span>
+        <span>Zero harsh chemicals</span>
+      </div>
+
+      <h1 class="purelane-hero__title">
+        {{ section.settings.heading }}
+      </h1>
+
+      <div class="purelane-hero__rule">
+        <span></span>
+        <span class="purelane-hero__leaf">✦</span>
+        <span></span>
+      </div>
+
+      <p class="purelane-hero__description">
+        {{ section.settings.description }}
+      </p>
+
+      <div class="purelane-hero__buttons">
+
+        {% if section.settings.primary_link != blank %}
+          <a
+            href="{{ section.settings.primary_link }}"
+            class="purelane-hero__button purelane-hero__button--primary"
+          >
+            {{ section.settings.primary_text }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.secondary_link != blank %}
+          <a
+            href="{{ section.settings.secondary_link }}"
+            class="purelane-hero__button purelane-hero__button--secondary"
+          >
+            {{ section.settings.secondary_text }}
+          </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+    <div class="purelane-hero__product-area">
+
+      <div class="purelane-hero__stage">
+
+        {% for block in section.blocks %}
+          {% assign product_1 = block.settings.product_1 %}
+          {% assign product_2 = block.settings.product_2 %}
+          {% assign product_3 = block.settings.product_3 %}
+
+          <div
+            class="purelane-hero__slide {% if forloop.first %}is-active{% endif %}"
+            data-slide="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+
+            <div class="purelane-hero__products">
+
+              {% if product_1 != blank %}
+                <div class="purelane-hero__product">
+                  {% if product_1.featured_image %}
+                    {{
+                      product_1.featured_image
+                      | image_url: width: 700
+                      | image_tag:
+                        loading: 'eager',
+                        widths: '300,500,700',
+                        sizes: '(max-width: 900px) 30vw, 220px',
+                        alt: product_1.featured_image.alt
+                    }}
+                  {% else %}
+                    <div class="purelane-hero__placeholder">
+                      {{ product_1.title | slice: 0, 1 }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if product_2 != blank %}
+                <div class="purelane-hero__product">
+                  {% if product_2.featured_image %}
+                    {{
+                      product_2.featured_image
+                      | image_url: width: 700
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '300,500,700',
+                        sizes: '(max-width: 900px) 30vw, 220px',
+                        alt: product_2.featured_image.alt
+                    }}
+                  {% else %}
+                    <div class="purelane-hero__placeholder">
+                      {{ product_2.title | slice: 0, 1 }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if product_3 != blank %}
+                <div class="purelane-hero__product">
+                  {% if product_3.featured_image %}
+                    {{
+                      product_3.featured_image
+                      | image_url: width: 700
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '300,500,700',
+                        sizes: '(max-width: 900px) 30vw, 220px',
+                        alt: product_3.featured_image.alt
+                    }}
+                  {% else %}
+                    <div class="purelane-hero__placeholder">
+                      {{ product_3.title | slice: 0, 1 }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+            </div>
+
+            <div class="purelane-hero__offer">
+
+              {% if block.settings.offer_label != blank %}
+                <div class="purelane-hero__offer-label">
+                  {{ block.settings.offer_label }}
+                </div>
+              {% endif %}
+
+              <div class="purelane-hero__offer-price">
+                {{ block.settings.price }}
+              </div>
+
+              {% if block.settings.compare_price != blank %}
+                <span class="purelane-hero__compare">
+                  {{ block.settings.compare_price }}
+                </span>
+              {% endif %}
+
+              {% if block.settings.saving != blank %}
+                <span class="purelane-hero__saving">
+                  {{ block.settings.saving }}
+                </span>
+              {% endif %}
+
+            </div>
+
+          </div>
+        {% endfor %}
+
+      </div>
+
+      <div class="purelane-hero__dots" aria-label="Hero slides">
+
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            class="purelane-hero__dot {% if forloop.first %}is-active{% endif %}"
+            data-slide-button="{{ forloop.index0 }}"
+            aria-label="Show offer {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="purelane-hero__mobile-badges">
+    <span>Plant powered</span>
+    <span>Kids & pet safe</span>
+    <span>Zero harsh chem</span>
+  </div>
+
+</section>
+
+<style>
+
+  #PurelaneHero-{{ section.id }} {
+    --hero-max-width: 1380px;
+    --hero-green: #183f2b;
+    --hero-cream: #f4eee2;
+    --hero-dark: #18261e;
+
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(244,238,226,.96) 0%,
+        rgba(244,238,226,.82) 45%,
+        rgba(244,238,226,.20) 100%
+      );
+    color: var(--hero-dark);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 36px, var(--hero-max-width));
+    min-height: 100svh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(450px, 1.1fr);
+    align-items: center;
+    gap: 30px;
+    padding: 110px 0 45px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__copy {
+    max-width: 600px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__badges span {
+    padding: 7px 11px;
+    border: 1px solid rgba(24,63,43,.25);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.38);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__title {
+    margin: 0;
+    max-width: 650px;
+    font-size: clamp(52px, 7vw, 104px);
+    line-height: .88;
+    letter-spacing: -.055em;
+    font-weight: 600;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 220px;
+    margin: 28px 0;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__rule span:first-child,
+  #PurelaneHero-{{ section.id }} .purelane-hero__rule span:last-child {
+    height: 1px;
+    flex: 1;
+    background: rgba(24,63,43,.35);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__leaf {
+    font-size: 14px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__description {
+    max-width: 550px;
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 23px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform .2s ease, background .2s ease;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__button:hover {
+    transform: translateY(-2px);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__button--primary {
+    background: var(--hero-green);
+    color: white;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__button--secondary {
+    border: 1px solid rgba(24,63,43,.35);
+    color: var(--hero-green);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__product-area {
+    position: relative;
+    min-width: 0;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__stage {
+    position: relative;
+    height: clamp(430px, 70svh, 680px);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition:
+      opacity .65s ease,
+      transform .65s ease,
+      visibility .65s ease;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__products {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 28px);
+    width: 100%;
+    padding-bottom: 70px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__product {
+    width: clamp(130px, 18vw, 220px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__product img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 430px;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 25px rgba(0,0,0,.14));
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__placeholder {
+    width: 150px;
+    height: 260px;
+    display: grid;
+    place-items: center;
+    border: 1px dashed rgba(24,63,43,.3);
+    border-radius: 20px;
+    color: var(--hero-green);
+    font-size: 40px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__offer {
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    min-width: 180px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.78);
+    border: 1px solid rgba(24,63,43,.12);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__offer-label {
+    margin-bottom: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__offer-price {
+    font-size: 29px;
+    font-weight: 700;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__compare {
+    margin-left: 6px;
+    text-decoration: line-through;
+    opacity: .55;
+    font-size: 13px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__saving {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__dots {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid var(--hero-green);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__dot.is-active {
+    background: var(--hero-green);
+  }
+
+  #PurelaneHero-{{ section.id }} .purelane-hero__mobile-badges {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+
+    #PurelaneHero-{{ section.id }} {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(244,238,226,.95) 0%,
+          rgba(244,238,226,.65) 50%,
+          rgba(244,238,226,.95) 100%
+        );
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: auto;
+      padding-top: 105px;
+      padding-bottom: 30px;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__copy {
+      width: 100%;
+      text-align: center;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__badges {
+      display: none;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__title {
+      font-size: clamp(52px, 15vw, 78px);
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__rule {
+      margin: 22px auto;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__description {
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 15px;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__buttons {
+      justify-content: center;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__product-area {
+      width: 100%;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__stage {
+      height: 390px;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__product {
+      width: clamp(100px, 28vw, 150px);
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__offer {
+      right: 5%;
+      bottom: 10px;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__mobile-badges {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 18px 25px;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__mobile-badges span {
+      padding: 7px 10px;
+      border: 1px solid rgba(24,63,43,.2);
+      border-radius: 999px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__slide {
+      transition: none;
+    }
+
+    #PurelaneHero-{{ section.id }} .purelane-hero__button {
+      transition: none;
+    }
+
+  }
+
+</style>
+
+<script>
+  (() => {
+    const hero = document.querySelector('#PurelaneHero-{{ section.id }}');
+
+    if (!hero) return;
+
+    const slides = hero.querySelectorAll('.purelane-hero__slide');
+    const dots = hero.querySelectorAll('.purelane-hero__dot');
+
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let timer;
+
+    function showSlide(index) {
+      current = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute(
+          'aria-current',
+          i === index ? 'true' : 'false'
+        );
+      });
+    }
+
+    function start() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      clearInterval(timer);
+
+      timer = setInterval(() => {
+        showSlide((current + 1) % slides.length);
+      }, 3800);
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        showSlide(index);
+        start();
+      });
+    });
+
+    hero.addEventListener('mouseenter', () => {
+      clearInterval(timer);
+    });
+
+    hero.addEventListener('mouseleave', () => {
+      start();
+    });
+
+    showSlide(0);
+    start();
+
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Hero",
+  "tag": "section",
+  "class": "section-purelane-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean That Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "primary_text",
+      "label": "Primary button",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_text",
+      "label": "Secondary button",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Hero offer",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "text",
+          "id": "offer_label",
+          "label": "Offer label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Offer price",
+          "default": "₹200"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare price",
+          "default": "₹299"
+        },
+        {
+          "type": "text",
+          "id": "saving",
+          "label": "Saving",
+          "default": "33% off"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Hero",
+      "blocks": [
+        {
+          "type": "offer",
+          "settings": {
+            "offer_label": "Single bottle",
+            "price": "₹200",
+            "compare_price": "₹299",
+            "saving": "33% off"
+          }
+        },
+        {
+          "type": "offer",
+          "settings": {
+            "offer_label": "Any 2 products",
+            "price": "₹349",
+            "compare_price": "₹598",
+            "saving": "Save ₹249"
+          }
+        },
+        {
+          "type": "offer",
+          "settings": {
+            "offer_label": "Any 3 products",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "saving": "Save ₹398"
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

@@ -1,0 +1,338 @@
+<section id="combos" class="purelane-combos">
+  <div class="combos-container">
+
+    <div class="combos-heading">
+      <p class="combos-kicker">{{ section.settings.kicker }}</p>
+
+      <h2>{{ section.settings.heading }}</h2>
+
+      {% if section.settings.description != blank %}
+        <p class="combos-description">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="combos-rail">
+      {% for block in section.blocks %}
+        <article class="combo-card" {{ block.shopify_attributes }}>
+
+          <div class="combo-products">
+            {% for i in (1..5) %}
+              {% assign product_key = 'product_' | append: i %}
+              {% assign selected_product = block.settings[product_key] %}
+
+              {% if selected_product != blank %}
+                <div class="combo-product">
+                  {% if selected_product.featured_image %}
+                    {{
+                      selected_product.featured_image
+                      | image_url: width: 180
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '90,120,180',
+                        sizes: '90px',
+                        alt: selected_product.title
+                    }}
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="combo-content">
+
+            <p class="combo-count">
+              {{ block.settings.product_count }} products
+            </p>
+
+            <h3>{{ block.settings.title }}</h3>
+
+            {% if block.settings.description != blank %}
+              <p class="combo-description">
+                {{ block.settings.description }}
+              </p>
+            {% endif %}
+
+            <div class="combo-price">
+              <strong>{{ block.settings.price }}</strong>
+
+              {% if block.settings.compare_price != blank %}
+                <s>{{ block.settings.compare_price }}</s>
+              {% endif %}
+            </div>
+
+            {% if block.settings.savings != blank %}
+              <p class="combo-saving">{{ block.settings.savings }}</p>
+            {% endif %}
+
+          </div>
+
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="combos-note">
+      {{ section.settings.note }}
+    </p>
+
+  </div>
+</section>
+
+<style>
+  .purelane-combos {
+    padding: 90px 0;
+    background: #f5f1e8;
+  }
+
+  .combos-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  .combos-heading {
+    max-width: 680px;
+    margin-bottom: 36px;
+  }
+
+  .combos-kicker {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .combos-heading h2 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: .98;
+  }
+
+  .combos-description {
+    margin: 18px 0 0;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .combos-rail {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 2px 25px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .combo-card {
+    flex: 0 0 360px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    scroll-snap-align: start;
+    border: 1px solid rgba(0,0,0,.08);
+  }
+
+  .combo-products {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .combo-product {
+    width: 72px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .combo-product img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .combo-count {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  .combo-content h3 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.1;
+  }
+
+  .combo-description {
+    margin: 10px 0;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  .combo-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .combo-price strong {
+    font-size: 25px;
+  }
+
+  .combo-price s {
+    opacity: .5;
+  }
+
+  .combo-saving {
+    margin: 5px 0 0;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .combos-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    opacity: .65;
+  }
+
+  @media (max-width: 700px) {
+    .purelane-combos {
+      padding: 65px 0;
+    }
+
+    .combo-card {
+      flex-basis: 82vw;
+    }
+
+    .combos-products {
+      min-height: 125px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .combos-rail {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Purelane Combos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Pre-built to save you money"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best selling combos"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Bottom note",
+      "default": "Swipe for more combos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Combo title",
+          "default": "Kitchen essentials"
+        },
+        {
+          "type": "text",
+          "id": "product_count",
+          "label": "Product count",
+          "default": "3"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Kitchen essentials in one box."
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Combo price",
+          "default": "₹499"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Original price",
+          "default": "₹897"
+        },
+        {
+          "type": "text",
+          "id": "savings",
+          "label": "Savings",
+          "default": "Save ₹398"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "product",
+          "id": "product_4",
+          "label": "Product 4"
+        },
+        {
+          "type": "product",
+          "id": "product_5",
+          "label": "Product 5"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Combos",
+      "blocks": [
+        {
+          "type": "combo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
